@@ -22,7 +22,8 @@
 ## 仓库结构
 
 ```text
-.cursor/skills/calendar-photo-style/
+README.md
+calendar-photo-style/
 ├── SKILL.md
 ├── README.md
 ├── references/
@@ -30,34 +31,52 @@
 └── scripts/
     ├── render_calendar.py
     └── validate_render.py
+calendar-photo-style.zip
 ```
 
-## 方式一  在 Codex 项目中部署
+`calendar-photo-style.zip` 是可下载的部署包。压缩包内保留了顶层 `calendar-photo-style/` 目录，解压后可以直接复制到 Agent 项目的 `.cursor/skills/` 目录。
 
-### 1. 克隆仓库
+## 方式一  下载 ZIP 并部署
+
+下载仓库里的 `calendar-photo-style.zip`，上传给 Agent，或者在本地解压：
 
 ```bash
-git clone https://github.com/Yoyo-ustb/calendar-photo-style.git
-cd calendar-photo-style
+unzip calendar-photo-style.zip
+mkdir -p /path/to/your-project/.cursor/skills
+cp -R calendar-photo-style /path/to/your-project/.cursor/skills/
 ```
 
-### 2. 安装 Pillow
+也可以直接把 ZIP 交给 Agent，并发送：
 
-```bash
-python3 -m pip install Pillow
+```text
+请解压我上传的 calendar-photo-style.zip，把其中的 calendar-photo-style/ 安装到当前项目的 .cursor/skills/ 目录。安装后读取 SKILL.md，确认 skill 可以调用，不要修改原图处理规则。
 ```
 
-### 3. 用编辑器或 Codex 打开这个仓库
-
-让 Agent 读取项目里的 `.cursor/skills/calendar-photo-style/SKILL.md`。
-
-在 Codex 中可以输入：
+安装完成后，在 Agent 窗口中输入：
 
 ```text
 $calendar-photo-style
 ```
 
-### 4. 上传照片并发送提示词
+## 方式二  从 GitHub 仓库部署
+
+克隆仓库后，把根目录里的 skill 文件夹复制到你要使用的 Agent 项目：
+
+```bash
+git clone https://github.com/Yoyo-ustb/calendar-photo-style.git
+cd calendar-photo-style
+mkdir -p /path/to/your-project/.cursor/skills
+cp -R calendar-photo-style /path/to/your-project/.cursor/skills/
+python3 -m pip install Pillow
+```
+
+然后用 Codex 打开 `/path/to/your-project`，输入：
+
+```text
+$calendar-photo-style
+```
+
+上传照片并发送：
 
 ```text
 使用 calendar-photo-style 处理我上传的照片。
@@ -68,24 +87,6 @@ $calendar-photo-style
 请检查生成结果后输出 PNG 图片。
 ```
 
-## 方式二  复制到已有 Agent 项目
-
-把 skill 文件夹复制到目标项目的 `.cursor/skills/` 目录：
-
-```bash
-mkdir -p /path/to/your-project/.cursor/skills
-cp -R .cursor/skills/calendar-photo-style \
-  /path/to/your-project/.cursor/skills/
-```
-
-之后在目标项目的 Agent 窗口中输入：
-
-```text
-$calendar-photo-style
-```
-
-再上传照片并提供月份数字。
-
 ## 方式三  直接运行脚本
 
 适合拥有 Shell 工具的本地 Agent 或自动化流程。
@@ -93,7 +94,7 @@ $calendar-photo-style
 ```bash
 python3 -m pip install Pillow
 
-python3 .cursor/skills/calendar-photo-style/scripts/render_calendar.py \
+python3 calendar-photo-style/scripts/render_calendar.py \
   --input ./photo.jpg \
   --month 8 \
   --year 2027 \
@@ -103,7 +104,7 @@ python3 .cursor/skills/calendar-photo-style/scripts/render_calendar.py \
 检查输出尺寸：
 
 ```bash
-python3 .cursor/skills/calendar-photo-style/scripts/validate_render.py \
+python3 calendar-photo-style/scripts/validate_render.py \
   --input ./photo.jpg \
   --output ./photo-calendar-08.png
 ```
@@ -151,7 +152,7 @@ python3 .cursor/skills/calendar-photo-style/scripts/validate_render.py \
 如果你拥有原始手写字体，可以这样指定：
 
 ```bash
-python3 .cursor/skills/calendar-photo-style/scripts/render_calendar.py \
+python3 calendar-photo-style/scripts/render_calendar.py \
   --input ./photo.jpg \
   --month 8 \
   --year 2027 \

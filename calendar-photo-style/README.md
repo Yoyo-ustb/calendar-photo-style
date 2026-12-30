@@ -6,7 +6,7 @@ This project skill creates a calendar overlay in the style of the supplied Janua
 
 ```bash
 python3 -m pip install Pillow
-python3 .cursor/skills/calendar-photo-style/scripts/render_calendar.py \
+python3 calendar-photo-style/scripts/render_calendar.py \
   --input ./photo.jpg \
   --month 1 \
   --year 2027 \
@@ -17,4 +17,6 @@ The renderer automatically extracts an accent color from the photo so the month 
 
 ## Install the skill in another project
 
-Copy `.cursor/skills/calendar-photo-style/` into that project's `.cursor/skills/` directory. The skill is project-scoped and can be committed to GitHub.
+Keep the `calendar-photo-style/` folder intact when you download or extract this package. Copy it into that project's `.cursor/skills/` directory. The skill is project-scoped and can be committed to GitHub.
+
+If you upload `calendar-photo-style.zip` to an Agent, ask it to extract the archive and copy the top-level `calendar-photo-style/` folder into `.cursor/skills/`.

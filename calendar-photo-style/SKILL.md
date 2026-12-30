@@ -25,6 +25,17 @@ If the user gives only an attached image and month number, use the first attache
 
 Use the bundled deterministic renderer instead of asking an image model to draw text. This keeps glyphs, positions, and the calendar arithmetic stable and leaves the photo pixels untouched.
 
+从 GitHub 仓库根目录运行时：
+
+```bash
+python3 calendar-photo-style/scripts/render_calendar.py \
+  --input /path/to/photo.jpg \
+  --month 1 \
+  --output /path/to/photo-calendar-01.jpg
+```
+
+安装到项目的 `.cursor/skills/` 后，从项目根目录运行时：
+
 ```bash
 python3 .cursor/skills/calendar-photo-style/scripts/render_calendar.py \
   --input /path/to/photo.jpg \
